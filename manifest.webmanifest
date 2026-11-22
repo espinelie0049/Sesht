@@ -1,0 +1,10 @@
+{
+  "name": "Sesht \u2014 Digital Life Management",
+  "short_name": "Sesht",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#17191c",
+  "theme_color": "#17191c",
+  "description": "Thoughtful maintenance for your digital life.",
+  "icons": []
+}

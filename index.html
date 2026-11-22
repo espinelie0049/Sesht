@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17191c" />
+  <meta name="description" content="Sesht — thoughtful maintenance for your digital life." />
+  <title>Sesht — Digital Life Management</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2317191c'/%3E%3Cpath d='M25 30h50M25 50h35M25 70h25' stroke='%23d6c5a4' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div><div class="brand-name">sesht</div><div class="brand-subtitle">DIGITAL HOUSEKEEPING</div></div>
+      </div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-item" data-page="maintenance"><span class="nav-icon">↻</span>Maintenance</button>
+        <button class="nav-item" data-page="inbox"><span class="nav-icon">▤</span>Inbox</button>
+        <button class="nav-item" data-page="directory"><span class="nav-icon">▦</span>Directory</button>
+        <button class="nav-item" data-page="history"><span class="nav-icon">◷</span>History</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="note-dot"></span><span>Your digital space, in order.</span></div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+        <div class="sidebar-version">SESH T · VERSION 1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><div class="brand-mark small">S</div><span>sesht</span></div>
+        <div class="breadcrumb" id="breadcrumb">Overview <span>/</span> Today</div>
+        <div class="top-actions">
+          <button class="icon-button" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">◐</button>
+          <button class="avatar" id="settingsShortcut" title="Settings">S</button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page active" id="page-home">
+          <div class="page-heading">
+            <div><div class="eyebrow" id="todayLabel">YOUR DIGITAL SPACE</div><h1 id="greeting">A little upkeep goes a long way.</h1><p class="muted">Keep your digital world organized, one small action at a time.</p></div>
+            <button class="primary-button" data-action="add-task">＋ Add a task</button>
+          </div>
+
+          <div class="overview-grid">
+            <div class="stat-card"><div class="stat-label">DUE TODAY</div><div class="stat-value" id="statDue">0</div><div class="stat-foot">Tasks ready for attention</div></div>
+            <div class="stat-card"><div class="stat-label">OVERDUE</div><div class="stat-value" id="statOverdue">0</div><div class="stat-foot">Waiting for a little care</div></div>
+            <div class="stat-card"><div class="stat-label">COMPLETED THIS MONTH</div><div class="stat-value" id="statCompleted">0</div><div class="stat-foot">Small wins add up</div></div>
+          </div>
+
+          <div class="content-grid">
+            <div class="panel task-panel">
+              <div class="panel-header"><div><div class="eyebrow">YOUR PRIORITIES</div><h2>Today</h2></div><button class="text-button" data-page="maintenance">View maintenance →</button></div>
+              <div id="todayTasks" class="task-list"></div>
+            </div>
+            <div class="right-column">
+              <div class="panel focus-panel">
+                <div class="eyebrow">A GENTLE REMINDER</div>
+                <div class="focus-mark">✳</div>
+                <h3>Don't organize everything today.</h3>
+                <p class="muted">A few minutes of consistent upkeep can prevent hours of digital clutter later.</p>
+              </div>
+              <div class="panel upcoming-panel">
+                <div class="panel-header compact"><div><div class="eyebrow">ON THE HORIZON</div><h2>Coming up</h2></div></div>
+                <div id="upcomingTasks" class="mini-list"></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel quick-panel">
+            <div class="panel-header"><div><div class="eyebrow">QUICK ACCESS</div><h2>Jump back in</h2></div></div>
+            <div class="quick-links">
+              <button class="quick-link" data-page="maintenance"><span>↻</span><b>Maintenance</b><small>Recurring upkeep</small></button>
+              <button class="quick-link" data-page="inbox"><span>＋</span><b>Inbox</b><small>Capture a reminder</small></button>
+              <button class="quick-link" data-page="directory"><span>▦</span><b>Directory</b><small>Find your digital assets</small></button>
+              <button class="quick-link" data-page="history"><span>◷</span><b>History</b><small>See what you've done</small></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-maintenance">
+          <div class="page-heading"><div><div class="eyebrow">RECURRING UPKEEP</div><h1>Maintenance</h1><p class="muted">Small routines that keep your digital life healthy.</p></div><button class="primary-button" data-action="add-task">＋ New routine</button></div>
+          <div class="toolbar"><div class="filter-tabs" id="maintenanceFilters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="due">Due</button><button class="filter" data-filter="upcoming">Upcoming</button><button class="filter" data-filter="completed">Completed</button></div><div class="search-wrap"><span>⌕</span><input id="maintenanceSearch" placeholder="Search routines..." /></div></div>
+          <div id="maintenanceList" class="maintenance-grid"></div>
+        </section>
+
+        <section class="page" id="page-inbox">
+          <div class="page-heading"><div><div class="eyebrow">CAPTURE & ORGANIZE</div><h1>Inbox</h1><p class="muted">One-time reminders and larger digital organization projects.</p></div><button class="primary-button" data-action="add-inbox">＋ Add reminder</button></div>
+          <div class="toolbar"><div class="filter-tabs" id="inboxFilters"><button class="filter active" data-filter="open">Open</button><button class="filter" data-filter="completed">Completed</button><button class="filter" data-filter="all">All</button></div><div class="search-wrap"><span>⌕</span><input id="inboxSearch" placeholder="Search your inbox..." /></div></div>
+          <div id="inboxList" class="inbox-list"></div>
+        </section>
+
+        <section class="page" id="page-directory">
+          <div class="page-heading"><div><div class="eyebrow">YOUR DIGITAL REFERENCE</div><h1>Directory</h1><p class="muted">Keep track of where things live and what each account is for.</p></div><button class="primary-button" data-action="add-entry">＋ Add entry</button></div>
+          <div class="directory-intro"><span class="directory-symbol">▦</span><div><b>A map of your digital life.</b><p class="muted">Record useful context, not passwords. Keep sensitive credentials in a dedicated password manager.</p></div></div>
+          <div class="directory-categories" id="directoryCategories"></div>
+          <div class="toolbar directory-toolbar"><div class="filter-tabs" id="directoryFilters"><button class="filter active" data-filter="all">All entries</button><button class="filter" data-filter="Email">Email</button><button class="filter" data-filter="Account">Accounts</button><button class="filter" data-filter="Subscription">Subscriptions</button><button class="filter" data-filter="Storage">Storage</button><button class="filter" data-filter="Record">Records</button></div><div class="search-wrap"><span>⌕</span><input id="directorySearch" placeholder="Search directory..." /></div></div>
+          <div id="directoryList" class="directory-list"></div>
+        </section>
+
+        <section class="page" id="page-history">
+          <div class="page-heading"><div><div class="eyebrow">YOUR PROGRESS</div><h1>History</h1><p class="muted">A quiet record of the upkeep you've completed.</p></div></div>
+          <div class="overview-grid history-stats"><div class="stat-card"><div class="stat-label">ALL-TIME COMPLETIONS</div><div class="stat-value" id="historyTotal">0</div></div><div class="stat-card"><div class="stat-label">THIS MONTH</div><div class="stat-value" id="historyMonth">0</div></div><div class="stat-card"><div class="stat-label">ACTIVE ROUTINES</div><div class="stat-value" id="historyActive">0</div></div></div>
+          <div class="panel"><div class="panel-header"><div><div class="eyebrow">RECENT ACTIVITY</div><h2>Completed tasks</h2></div></div><div id="historyList" class="history-list"></div></div>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading"><div><div class="eyebrow">PREFERENCES & DATA</div><h1>Settings</h1><p class="muted">Make Sesht feel right, and keep your information safe.</p></div></div>
+          <div class="settings-grid">
+            <div class="panel settings-panel"><div class="eyebrow">APPEARANCE</div><h2>Look and feel</h2><p class="muted">Choose the theme that feels comfortable.</p><div class="setting-row"><div><b>Theme</b><small>Light or dark appearance</small></div><select id="themeSelect"><option value="dark">Dark</option><option value="light">Light</option></select></div></div>
+            <div class="panel settings-panel"><div class="eyebrow">YOUR DATA</div><h2>Backup & restore</h2><p class="muted">Your data is stored locally in this browser. Export a backup regularly, especially before changing devices or clearing browser data.</p><div class="setting-actions"><button class="secondary-button" id="exportBtn">↓ Export backup</button><label class="secondary-button file-button">↑ Import backup<input type="file" id="importFile" accept="application/json" hidden /></label></div><div class="setting-row"><div><b>Storage</b><small>Local browser storage · no account required</small></div><span class="status-pill">LOCAL</span></div></div>
+            <div class="panel settings-panel"><div class="eyebrow">CUSTOMIZATION</div><h2>Categories</h2><p class="muted">Use categories to group your maintenance routines.</p><div class="category-manager" id="categoryManager"></div><div class="inline-add"><input id="newCategory" placeholder="New category name" maxlength="28" /><button class="secondary-button" id="addCategoryBtn">Add</button></div></div>
+            <div class="panel settings-panel danger-panel"><div class="eyebrow">RESET</div><h2>Clear local data</h2><p class="muted">Permanently remove all Sesht data from this browser. Export a backup first if you may need it.</p><button class="danger-button" id="resetBtn">Clear all data</button></div>
+          </div>
+          <p class="settings-footnote">Sesht v1.0 · Your information stays in this browser unless you export it. This version does not connect to email, cloud drives, or other accounts.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="active" data-page="home"><span>⌂</span><small>Home</small></button><button data-page="maintenance"><span>↻</span><small>Maintain</small></button><button data-page="inbox"><span>▤</span><small>Inbox</small></button><button data-page="directory"><span>▦</span><small>Directory</small></button>
+  </nav>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><div class="eyebrow" id="modalEyebrow">NEW ITEM</div><h2 id="modalTitle">Add task</h2></div><button class="icon-button" id="closeModal" aria-label="Close">×</button></div>
+      <form id="modalForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button">Save</button></div></form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
