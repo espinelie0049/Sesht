@@ -47,3 +47,21 @@ The Directory is intended for descriptive notes and locations, **not passwords, 
 - No push notifications or cross-device account sync.
 - Recurring monthly/yearly intervals use simple day-based scheduling (30/365 days); a future version can use true calendar-month scheduling.
 - The app is designed to be deliberately lightweight. Add integrations only if they solve a recurring problem.
+
+
+## Horus connection
+
+Sesht can share a small, read-only activity summary with Horus using the
+`horus.app.v1` `postMessage` contract. Sesht remains independent and continues
+to store all records in `sesht.data.v1`.
+
+- Open Sesht from the Sesht card or dashboard panel inside Horus.
+- Sesht sends the summary to the referring Horus origin only; it does not use
+  wildcard message targets.
+- Horus validates the sender origin and the versioned payload before displaying
+  the summary.
+- The summary includes active routines, due today, overdue routines, items due
+  within seven days, open and overdue reminders, directory-entry count, and
+  completions this month.
+- This is a live-window connection, not background synchronization. Open
+  Sesht from Horus again after deploying updates to refresh the dashboard.

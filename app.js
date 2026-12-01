@@ -23,7 +23,46 @@ let data;try{data=JSON.parse(localStorage.getItem(KEY))||seed()}catch{data=seed(
 if(!data.tasks)data.tasks=[];if(!data.inbox)data.inbox=[];if(!data.directory)data.directory=[];if(!data.history)data.history=[];if(!data.categories)data.categories=defaultCategories;
 let currentPage="home",maintenanceFilter="all",inboxFilter="open",directoryFilter="all",modalMode=null,editingId=null;
 const $=s=>document.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
-const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const buildHorusSummary=()=>{
+ const today=todayISO();
+ const active=data.tasks.filter(t=>t.active);
+ const overdue=active.filter(t=>t.due<today).length;
+ const dueToday=active.filter(t=>t.due===today).length;
+ const dueWithin7Days=active.filter(t=>t.due>=today&&t.due<=addDays(today,7)).length;
+ const openReminders=data.inbox.filter(x=>!x.done);
+ const overdueReminders=openReminders.filter(x=>x.due&&x.due<today).length;
+ const completedThisMonth=data.history.filter(h=>h.completed?.startsWith(monthKey())).length;
+ return {
+  counts:{
+   activeRoutines:active.length,
+   dueToday,
+   overdue,
+   dueWithin7Days,
+   openReminders:openReminders.length,
+   overdueReminders,
+   directoryEntries:data.directory.length,
+   completedThisMonth
+  },
+  updatedAt:new Date().toISOString()
+ };
+};
+const publishHorusSummary=()=>{
+ try{
+  if(!window.opener||window.opener.closed)return;
+  const referrer=document.referrer;
+  if(!referrer)return;
+  const targetOrigin=new URL(referrer).origin;
+  if(!["http:","https:"].includes(new URL(targetOrigin).protocol))return;
+  window.opener.postMessage({
+   protocol:"horus.app.v1",
+   protocolVersion:1,
+   appId:"sesht",
+   type:"summary.updated",
+   data:buildHorusSummary()
+  },targetOrigin);
+ }catch(error){console.warn("Horus summary could not be shared.",error)}
+};
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));publishHorusSummary();};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dueStatus=t=>!t.active?"paused":t.due<todayISO()?"overdue":t.due===todayISO()?"due":"upcoming";
 const frequencyText=t=>t.frequency==="Custom"?`Every ${t.interval} days`:t.frequency;
@@ -56,5 +95,5 @@ $("#addCategoryBtn").onclick=()=>{const v=$("#newCategory").value.trim();if(!v)r
 $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({...data,exportedAt:new Date().toISOString(),app:"Sesht"},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`sesht-backup-${todayISO()}.json`;a.click();URL.revokeObjectURL(a.href);toast("Backup exported.")};
 $("#importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed||!Array.isArray(parsed.tasks)||!Array.isArray(parsed.inbox)||!Array.isArray(parsed.directory)||!Array.isArray(parsed.history))throw Error();if(!confirm("Import this backup and replace the data currently in this browser?"))return;data={tasks:parsed.tasks,inbox:parsed.inbox,directory:parsed.directory,history:parsed.history,categories:Array.isArray(parsed.categories)?parsed.categories:defaultCategories};save();render();toast("Backup restored.")}catch{alert("That file doesn't look like a valid Sesht backup.")}e.target.value=""};
 $("#resetBtn").onclick=()=>{if(!confirm("This will permanently delete all Sesht data in this browser. Continue?"))return;if(!confirm("Last check: have you exported a backup if you need one?"))return;data=seed();save();render();toast("Sesht has been reset.")};
-render();if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+render();publishHorusSummary();if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 })();
